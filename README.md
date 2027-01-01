@@ -6,8 +6,8 @@ Live site: https://devansh75008.github.io/the-hill-serenity/
 
 ## Changing the content
 
-Open `content.js`. It holds the contact details, room facts, hosts, festivals, dishes and nearby places.
-Any value set to `null` shows a "To confirm" tag on the site. Replace it with text in quotes and the tag goes away.
+Open `content.js`. It holds the rate, room types, amenities, guest questions, nearby places, trip plans and seasons.
+Anything set to `null`, or an empty list, is left off the site. Fill it in and it appears.
 
 ## Files
 
@@ -15,10 +15,10 @@ Any value set to `null` shows a "To confirm" tag on the site. Replace it with te
 | --- | --- |
 | `index.html` | The page and its fixed text |
 | `content.js` | Facts you are likely to change |
-| `site.js` | Animations, festival scene, thali, map and enquiry |
+| `site.js` | Calendar, booking request, filters and trip plans |
 | `styles.css` | Colours, type and layout |
 | `assets/site/`, `assets/fonts/` | Images and fonts the site uses |
 
 There is no build step and nothing loads from other websites. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
-Fonts: Gotu and Mukta by Ek Type, SIL Open Font License.
+Fonts: Libre Baskerville and Inter, SIL Open Font License.
