@@ -1672,8 +1672,6 @@ button { font-family: inherit; cursor: pointer; }
 .story-frame img { width: 100%; height: 540px; object-fit: cover; object-position: 58% 50%; }
 .story-label { position: absolute; right: 1rem; bottom: 1rem; background: var(--navy); color: var(--gold2); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 10px 16px; transition: background .25s, color .25s; }
 .story-photo:hover .story-label { background: var(--gold); color: #fff; }
-.row-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
-.row-link:hover { color: var(--gold3); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Modals and the slide viewer */
 .modal-backdrop { animation: fadeIn .3s; }
@@ -1782,6 +1780,29 @@ button.footer-link { line-height: 1.65; }
   .viewer-text { padding: 1.5rem 1.25rem 0; }
   .viewer-actions { padding: 1.25rem 1.25rem 1.75rem; }
 }
+/* Nearby places with travel time */
+.trip-list { display: grid; gap: .6rem; }
+.trip { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 1rem; width: 100%; padding: .6rem 1rem .6rem .6rem; border: 1px solid var(--border); background: var(--white); color: var(--navy); font-family: var(--font-sans); text-align: left; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+.trip:hover, .trip:focus-visible { border-color: var(--gold2); box-shadow: 0 10px 26px rgba(17,24,32,.1); }
+.trip img { width: 64px; height: 64px; object-fit: cover; }
+.trip-text { min-width: 0; }
+.trip-text b { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.trip small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--text-light); }
+.trip-road { display: block; height: 2px; margin-top: 8px; background: var(--border); }
+.trip-road i { display: block; height: 100%; background: var(--gold); transform-origin: left; transition: transform .6s ease; }
+.trip:hover .trip-road i { animation: trip-drive .9s ease-out; }
+@keyframes trip-drive { from { transform: scaleX(0); } }
+.trip-time { min-width: 122px; text-align: right; font-family: var(--font-serif); font-size: 16px; line-height: 1.25; color: var(--gold3); white-space: nowrap; }
+.trip-time small { font-family: var(--font-sans); }
+.trip-note { margin-top: .9rem; font-family: var(--font-sans); font-size: 12px; line-height: 1.6; color: var(--text-light); }
+@media (min-width: 901px) { .story-grid { align-items: start; } .story-photo { position: sticky; top: 100px; } }
+@media (max-width: 480px) {
+  .trip { grid-template-columns: 56px 1fr; gap: .2rem .8rem; }
+  .trip img { width: 56px; height: 100%; min-height: 72px; grid-row: 1 / 3; }
+  .trip-time { min-width: 0; grid-row: 1; grid-column: 2; text-align: left; font-size: 15px; }
+  .trip-time small { display: inline; margin-left: 6px; }
+}
+
 /* Sound button */
 /* One sits on the hero photo; a round one takes over when the page is scrolled */
 .sound-btn.in-hero { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 5; }

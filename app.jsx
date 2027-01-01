@@ -67,25 +67,30 @@ const HOMESTAY_PILLARS = [
   },
 ];
 
-// Distances are by road from Chafi village and approximate.
+// drive is minutes by car from Chafi: [clear road, usual]. They are estimates from published
+// times via Bhimtal, so correct them here if the house knows better. null means no drive.
 const NEARBY_ATTRACTIONS = [
-  { name: "Kainchi Dham (Neem Karoli Baba Ashram)", category: "Sacred Spiritual Pilgrimage", distance: "26 km", img: "assets/site/kainchi.webp", highlight: "Open From 6 am", row: "Ashram in a river valley, via Bhimtal and Bhowali",
+  { name: "Kainchi Dham (Neem Karoli Baba Ashram)", category: "Sacred Spiritual Pilgrimage", drive: [55, 60], img: "assets/site/kainchi.webp", highlight: "Open From 6 am", row: "Ashram in a river valley, via Bhimtal and Bhowali",
     desc: "The ashram of Neem Karoli Baba, beside the river in a narrow valley. Go at opening time for a quiet visit, and avoid long weekends." },
-  { name: "Bhimtal Lake", category: "Lake & Boating", distance: "6.5 km", img: "assets/site/bhimtal.webp", highlight: "Boating & Island", row: "Nearest lake, with boats and an island",
+  { name: "Bhimtal Lake", category: "Lake & Boating", drive: [15, 18], img: "assets/site/bhimtal.webp", highlight: "Boating & Island", row: "Nearest lake, with boats and an island",
     desc: "The nearest lake to the house, with an island in the middle. Hire a boat in the morning, or walk along the old dam before sunset." },
-  { name: "Sattal (Seven Lakes)", category: "Nature & Birding", distance: "13 km", img: "assets/site/sattal.webp", highlight: "Forest Trails", row: "Oak and pine forest, good birdwatching",
+  { name: "Sattal (Seven Lakes)", category: "Nature & Birding", drive: [30, 35], img: "assets/site/sattal.webp", highlight: "Forest Trails", row: "Oak and pine forest, good birdwatching",
     desc: "A cluster of small lakes joined by oak and pine forest. One of the best places near Nainital for birdwatching, so come early." },
-  { name: "Ghorakhal Golu Devta Mandir", category: "Sacred Bell Temple", distance: "Near Bhowali", img: "assets/site/ghorakhal.webp", highlight: "Temple of Bells", row: "Temple hung with brass bells",
+  { name: "Ghorakhal Golu Devta Mandir", category: "Sacred Bell Temple", drive: [45, 50], img: "assets/site/ghorakhal.webp", highlight: "Temple of Bells", row: "Temple hung with brass bells",
     desc: "The temple of Golu Devta, the god of justice, hung with brass bells left by visitors. Easy to combine with Kainchi Dham." },
-  { name: "Nainital (Naini Lake & Mall Road)", category: "Lake Town", distance: "21 km", img: "assets/site/nainital.webp", highlight: "Ropeway & Lake Stroll", row: "Naini lake, Naina Devi temple and ropeway",
+  { name: "Nainital (Naini Lake & Mall Road)", category: "Lake Town", drive: [70, 75], img: "assets/site/nainital.webp", highlight: "Ropeway & Lake Stroll", row: "Naini lake, Naina Devi temple and ropeway",
     desc: "The famous lake town. Visit Naina Devi temple, ride the ropeway, and stroll the Mall Road in the evening." },
-  { name: "Naukuchiatal (Nine-Cornered Lake)", category: "Lake & Adventure", distance: "11 km", img: "assets/site/naukuchiatal.webp", highlight: "Paragliding", row: "Nine-cornered lake, boating and paragliding",
+  { name: "Naukuchiatal (Nine-Cornered Lake)", category: "Lake & Adventure", drive: [25, 30], img: "assets/site/naukuchiatal.webp", highlight: "Paragliding", row: "Nine-cornered lake, boating and paragliding",
     desc: "A deep, quiet lake with nine corners and wooded hills all round. Row a boat, or go paragliding over the valley." },
-  { name: "Mukteshwar Ridge & Chauli Ki Jali", category: "Himalayan Views", distance: "Day trip", img: "assets/site/mukteshwar.webp", highlight: "Snow Peak Views", row: "Ridge temple, cliffs and snow peaks",
+  { name: "Mukteshwar Ridge & Chauli Ki Jali", category: "Himalayan Views", drive: [70, 75], img: "assets/site/mukteshwar.webp", highlight: "Snow Peak Views", row: "Ridge temple, cliffs and snow peaks",
     desc: "An old Shiva temple on a high ridge, with the cliffs of Chauli Ki Jali close by. On a clear day the snow peaks fill the horizon." },
-  { name: "Chafi & the Kalsa River", category: "In the Village", distance: "In Chafi", img: "assets/site/valley.webp", highlight: "River Walk", row: "Riverside walks in the village",
+  { name: "Chafi & the Kalsa River", category: "In the Village", drive: null, img: "assets/site/valley.webp", highlight: "River Walk", row: "Riverside walks in the village",
     desc: "The Kalsa river runs through the village. Walk down to the bank, cross the bridge, and follow the paths through the fields." },
 ];
+
+const driveText = d => !d ? "In the village" : d[1] <= 60 ? `${d[0]}–${d[1]} min` : `1 hr ${d[0] - 60}–${d[1] - 60} min`;
+const BY_TIME = NEARBY_ATTRACTIONS.map((place, i) => ({ place, i })).sort((a, b) => (a.place.drive ? a.place.drive[1] : 0) - (b.place.drive ? b.place.drive[1] : 0));
+const LONGEST = Math.max(...NEARBY_ATTRACTIONS.map(p => p.drive ? p.drive[1] : 0));
 
 const HOUSE_PHOTOS = [
   { img: "assets/site/house.webp", tag: "The house", name: "The House at Dusk", desc: "Three storeys of white walls and wide glass, with a red gabled roof." },
@@ -230,7 +235,7 @@ function Viewer({ items, start, action, onAction, onClose }) {
         <span className="viewer-count">{s.i + 1} / {items.length}</span>
       </div>
       <div className="viewer-text" key={"t" + s.i} aria-live="polite">
-        <div className="viewer-tag">{it.tag || it.category}{it.distance ? ` · ${it.distance}` : ""}</div>
+        <div className="viewer-tag">{it.tag || it.category}{"drive" in it ? ` · ${driveText(it.drive)}${it.drive ? " by car" : ""}` : ""}</div>
         <h3>{it.name}</h3>
         <span className="gold-rule"></span>
         <p className="section-body">{it.desc}</p>
@@ -348,7 +353,7 @@ function App() {
         gsap.to(set, { opacity: 1, y: 0, duration: 1.1, stagger: 0.13, ease: "power3.out", clearProps: "transform" });
         set.forEach((c, i) => gsap.fromTo(c.querySelector("img"), { clipPath: "inset(100% 0 0 0)", scale: 1.3 }, { clipPath: "inset(0% 0 0 0)", scale: 1, duration: 1.35, delay: i * 0.13, ease: "power4.inOut", clearProps: "all" }));
       } });
-      gsap.from(".distance-row", { opacity: 0, x: -24, duration: 0.6, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ".distance-table", start: "top 85%", once: true } });
+      gsap.from(".trip", { opacity: 0, x: -24, duration: 0.6, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ".trip-list", start: "top 85%", once: true } });
       gsap.from(".story-photo", { clipPath: "inset(0 0 0 100%)", duration: 1.4, ease: "power4.inOut", scrollTrigger: { trigger: ".story-photo", start: "top 80%", once: true } });
     });
     // Images and fonts change the page height, so measure again once they are in
@@ -855,7 +860,7 @@ function App() {
               <h2 className="section-title section-title-light">Places to Visit Around <em style={{ color: "var(--gold2)" }}>The Sanctuary</em></h2>
               <span className="gold-rule"></span>
               <p className="section-body section-body-light" style={{ maxWidth: "640px" }}>
-                From Chafi you can reach temples, lakes and high ridges, and be back for a quiet evening. Distances are by road and approximate.
+                From Chafi you can reach temples, lakes and high ridges, and be back for a quiet evening. Times are by car and approximate.
               </p>
             </div>
             <button className="btn-primary heading-btn" onClick={() => openReserve({ note: "Please help me plan day trips nearby." })} style={{ alignSelf: "flex-end", fontSize: "10.5px", padding: "11px 22px" }}>
@@ -877,7 +882,7 @@ function App() {
                     display:"flex", alignItems:"center", gap:"6px",
                     boxShadow:"0 2px 10px rgba(0,0,0,0.3)"
                   }}>
-                    <span>📍 {loc.distance}</span>
+                    <span>{loc.drive ? "🚗" : "📍"} {driveText(loc.drive)}</span>
                   </div>
                 </div>
 
@@ -921,28 +926,22 @@ function App() {
 
             <div style={{ paddingTop: "1.5rem", borderTop: "1px solid var(--border)", marginTop: "1rem" }}>
               <div style={{ fontFamily: "var(--font-sans)", fontSize: "10px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--gold3)", marginBottom: "0.85rem" }}>
-                Nearby Locations &amp; Distances from Hotel
+                Nearby Places &amp; Travel Time
               </div>
-              <div style={{ overflowX: "auto" }}>
-                <table className="distance-table" style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: "11px", textAlign: "left" }}>
-                  <thead>
-                    <tr style={{ borderBottom: "1.5px solid var(--border)", color: "var(--navy)", fontSize: "9.5px", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700 }}>
-                      <th style={{ padding: "6px 8px 6px 0" }}>Destination</th>
-                      <th style={{ padding: "6px 8px", whiteSpace: "nowrap" }}>Distance</th>
-                      <th style={{ padding: "6px 0 6px 8px" }}>Highlights</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {NEARBY_ATTRACTIONS.map((row, idx) => (
-                      <tr key={idx} className="distance-row" style={{ borderBottom: "1px solid rgba(226,221,214,0.6)" }}>
-                        <td style={{ padding: "7px 8px 7px 0", color: "var(--navy)", fontWeight: 600 }}><button className="row-link" onClick={() => setViewer({ items: NEARBY_ATTRACTIONS, start: idx, action: "Plan This Visit" })}>{row.name}</button></td>
-                        <td style={{ padding: "7px 8px", color: "var(--gold3)", fontWeight: 700, whiteSpace: "nowrap" }}>{row.distance}</td>
-                        <td style={{ padding: "7px 0 7px 8px", color: "var(--text-light)", fontSize: "10.5px" }}>{row.row}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="trip-list">
+                {BY_TIME.map(({ place, i }) => (
+                  <button key={place.name} className="trip" onClick={() => setViewer({ items: NEARBY_ATTRACTIONS, start: i, action: "Plan This Visit" })}>
+                    <img src={place.img} alt="" loading="lazy" />
+                    <span className="trip-text">
+                      <b>{place.name}</b>
+                      <small>{place.row}</small>
+                      <i className="trip-road" aria-hidden="true"><i style={{ width: `${place.drive ? place.drive[1] / LONGEST * 100 : 3}%` }}></i></i>
+                    </span>
+                    <span className="trip-time">{driveText(place.drive)}{place.drive && <small>by car</small>}</span>
+                  </button>
+                ))}
               </div>
+              <p className="trip-note">From a clear road to the usual drive. Allow extra time on weekends and holidays, mainly for Kainchi Dham and Nainital.</p>
             </div>
           </div>
 
