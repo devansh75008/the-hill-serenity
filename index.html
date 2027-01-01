@@ -1,59 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Hill Serenity | Luxury Boutique Sanctuary — Chafi, Nainital</title>
-  <meta name="description" content="The Hill Serenity is a luxury boutique sanctuary in Chafi, South Gola Range, Nainital — 12 km from Kainchi Dham. Cream stucco, crimson alpine roofs, bespoke suites and timeless Kumaoni hospitality." />
-
-  <!-- Fonts: Taj-exact stack — Libre Baskerville (serif headings) + Inter (clean body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'ths-white':   '#FFFFFF',
-            'ths-offwhite':'#FAF8F5',
-            'ths-cream':   '#F3EDE3',
-            'ths-navy':    '#1C2B3A',
-            'ths-navy2':   '#243344',
-            'ths-dark':    '#111820',
-            'ths-gold':    '#B5922C',
-            'ths-gold2':   '#C9A84C',
-            'ths-gold3':   '#8A6C1A',
-            'ths-muted':   '#7A7268',
-            'ths-border':  '#E2DDD6',
-          },
-          fontFamily: {
-            serif:   ['"Libre Baskerville"', 'Georgia', 'serif'],
-            display: ['"Cormorant"', 'Georgia', 'serif'],
-            sans:    ['Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Libraries -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hill Serenity, a guest house in Chafi, Kumaon</title>
+<meta name="claude:search" content="Website for The Hill Serenity, a guest house in Chafi near Nainital. Visitors walk in through a carved Kumaoni doorway, explore local art, festivals, food and nearby lakes and temples, and write a stay enquiry for WhatsApp. Red earth walls, white aipan line drawings, animated seasons and an illustrated thali.">
+<meta name="description" content="A guest house in Chafi, in the Nainital hills of Kumaon. Stay near Bhimtal, Sattal and Kainchi Dham, with Kumaoni food, festivals and craft around you.">
+<meta name="theme-color" content="#7c2418">
+<link rel="canonical" href="https://devansh75008.github.io/the-hill-serenity/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Hill Serenity, Chafi">
+<meta property="og:description" content="A guest house in the Nainital hills of Kumaon.">
+<meta property="og:image" content="https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg">
+<link rel="icon" href="assets/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gotu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"The Hill Serenity","url":"https://devansh75008.github.io/the-hill-serenity/","image":"https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg","hasMap":"https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9","address":{"@type":"PostalAddress","streetAddress":"South Gola Range, Village Chafi, near Kalsa River Bridge","addressLocality":"Nainital","addressRegion":"Uttarakhand","postalCode":"263136","addressCountry":"IN"}}
+</script>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="text/babel" src="app.js"></script>
+<a class="skip" href="#house">Skip to the house</a>
+
+<header id="top">
+  <a class="brand" href="#top">The Hill Serenity</a>
+  <nav aria-label="Main">
+    <a href="#house">The house</a>
+    <a href="#culture">Kumaon</a>
+    <a href="#year">Festivals</a>
+    <a href="#food">Food</a>
+    <a href="#nearby">Nearby</a>
+  </nav>
+  <a class="btn" href="#enquire">Plan your stay</a>
+</header>
+
+<main>
+<section class="threshold" aria-label="Welcome">
+  <div class="stage">
+    <img class="photo" src="assets/site/house.webp" width="1774" height="887" fetchpriority="high"
+         alt="The Hill Serenity at dusk: a white three-storey house with curved balconies, a red gabled roof and pine hills behind">
+    <div class="shade"></div>
+    <div class="door" aria-hidden="true">
+      <div class="leaves"><i></i><i></i></div>
+      <svg id="frame" viewBox="0 0 400 640"></svg>
+    </div>
+    <div class="intro">
+      <h1>Come in.<br>The hills are home.</h1>
+      <p>The Hill Serenity is a guest house in Chafi, in the Nainital hills of Kumaon.</p>
+      <a class="btn light" href="#enquire">Plan your stay</a>
+    </div>
+    <div class="welcome">
+      <p class="hello"><span lang="kfy">पैलाग</span></p>
+      <p>Pailag. It is how you greet an elder in Kumaon, and how we would like to greet you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="house" class="house">
+  <div class="wrap">
+    <h2>A white house with a red roof, under the pines</h2>
+    <div class="cols">
+      <figure class="rise">
+        <img src="assets/site/balconies.webp" width="650" height="440" loading="lazy" alt="Curved balconies with patterned metal railings below the timber-lined roof">
+      </figure>
+      <div>
+        <p class="lead">Wake up, slide the glass open, and step onto your balcony. The valley does the rest.</p>
+        <p>The house stands in Chafi, a small village on the Kalsa river. The lakes of Bhimtal and Sattal are a short drive away, and far enough that evenings here stay quiet.</p>
+        <dl id="facts"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="culture">
+  <div class="wrap">
+    <div class="drawing" aria-hidden="true">
+      <svg id="art" viewBox="-300 -300 600 600"></svg>
+    </div>
+    <div class="tales">
+      <article data-art="0">
+        <h2>Aipan, drawn with three fingers</h2>
+        <p>Before a festival or a wedding, Kumaoni women coat the floor with geru, a wet red earth. Then they draw on it in white rice paste, using only their fingertips.</p>
+        <p>Every pattern begins and ends with a dot, which stands for the centre of the universe. Mothers teach it to daughters, and the same lines run through this website.</p>
+      </article>
+      <article data-art="1">
+        <h2>Likhai, writing in wood</h2>
+        <p>The word means writing. Carvers covered the doors and windows of old Kumaoni houses in lotuses, rosettes and vines, and kept their best work for the kholi, the main door.</p>
+        <p>Look for Ganesha at the top centre of the frame. You walked in under a door like that.</p>
+      </article>
+      <article data-art="2">
+        <h2>Chholiya, the sword dance</h2>
+        <p>Dancers with swords and brass shields lead the wedding procession, and are said to keep evil spirits away from the couple. The dance goes back more than a thousand years.</p>
+        <p>You will hear it before you see it: dhol, damau, and the long curved horn called the ransing.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="year" class="year" data-season="winter">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="scene"></svg>
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="says">
+      <h2>Come for a festival</h2>
+      <div aria-live="polite" id="fest"></div>
+    </div>
+    <div class="months" id="months" role="group" aria-label="Choose a festival"></div>
+  </div>
+</section>
+
+<section id="food" class="food">
+  <div class="wrap">
+    <div>
+      <h2>What the hills cook</h2>
+      <p class="lead">Millet, black soybeans, mountain greens and hemp seed. Kumaoni food is plain, warming and hard to find anywhere else. Touch a dish.</p>
+      <div class="dish" id="dish" aria-live="polite"></div>
+    </div>
+    <div class="thali" id="thali" role="group" aria-label="A Kumaoni thali"></div>
+  </div>
+</section>
+
+<section id="hosts" class="hosts">
+  <div class="wrap">
+    <h2>Looked after by people, not a front desk</h2>
+    <div class="trio">
+      <div><h3>You write to the house</h3><p>Your enquiry goes straight to us on WhatsApp. No call centre, no booking site in between.</p></div>
+      <div><h3>Room to breathe</h3><p>We take no more than three guests to a room. Larger families get a second one.</p></div>
+      <div><h3>Your hosts</h3><p id="hostText"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nearby" class="nearby">
+  <div class="wrap">
+    <h2>Lakes, temples and one long ridge</h2>
+    <div class="cols">
+      <div class="map"><svg id="map" viewBox="0 0 640 540" role="group" aria-label="Sketch map of places near the house"></svg></div>
+      <div class="place" id="place" aria-live="polite"></div>
+    </div>
+    <p class="note">A sketch, not to scale. Distances are by road from Chafi village.</p>
+  </div>
+</section>
+
+<section id="enquire" class="enquire">
+  <div class="wrap cols">
+    <form id="form">
+      <h2>Plan your stay</h2>
+      <p>Tell us when you would like to come. We will reply on WhatsApp with rooms and rates.</p>
+      <div class="grid">
+        <label for="name" class="full">Your name<input id="name" autocomplete="name"></label>
+        <label for="arrive">Arriving<input id="arrive" type="date"></label>
+        <label for="leave">Leaving<input id="leave" type="date"></label>
+        <label for="adults">Adults<input id="adults" type="number" min="1" max="30" value="2" inputmode="numeric"></label>
+        <label for="children">Children<input id="children" type="number" min="0" max="20" value="0" inputmode="numeric"></label>
+        <fieldset class="full"><legend>I would love to</legend>
+          <label for="w1"><input id="w1" type="checkbox" value="eat Kumaoni food">Eat Kumaoni food</label>
+          <label for="w2"><input id="w2" type="checkbox" value="visit Kainchi Dham">Visit Kainchi Dham</label>
+          <label for="w3"><input id="w3" type="checkbox" value="see the lakes">See the lakes</label>
+          <label for="w4"><input id="w4" type="checkbox" value="see a local festival">See a local festival</label>
+          <label for="w5"><input id="w5" type="checkbox" value="do very little">Do very little</label>
+        </fieldset>
+      </div>
+    </form>
+    <div class="letter">
+      <p class="small">Your message</p>
+      <p id="letter" aria-live="polite"></p>
+      <p id="problem" role="status"></p>
+      <a id="send" class="btn" target="_blank" rel="noopener" href="https://wa.me/917500875006">Send on WhatsApp</a>
+      <p class="small">Nothing is booked until we reply and confirm.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">The Hill Serenity</p>
+    <address>South Gola Range, Village Chafi, near Kalsa River Bridge, Bhowali Tehsil, Nainital, Uttarakhand 263136</address>
+    <p><a id="mapLink" href="https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9" target="_blank" rel="noopener">Open in Google Maps</a><a id="mail" href="mailto:namaste@thehillserenity.com">namaste@thehillserenity.com</a></p>
+  </div>
+</footer>
+<script src="content.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
