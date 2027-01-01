@@ -10,6 +10,8 @@ const { useState, useEffect, useRef, useCallback } = React;
 const WHATSAPP = "917500875006";
 const EMAIL = "namaste@thehillserenity.com";
 const MAP = "https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9";
+// Background sound, made by tools/make_sound.py. start and length mark the part that loops.
+const SOUND = { file: "assets/site/hill-ambience.mp3", start: 0.25, length: 64, volume: 0.55 };
 const PER_ROOM = 3;
 const MAX_ROOMS = 4;
 const MAX_GUESTS = PER_ROOM * MAX_ROOMS;
@@ -121,7 +123,7 @@ const swipe = fn => { let x = 0, y = 0; return {
 
 // ─── HERO SLIDESHOW ─────────────────────────────────────────────────────────
 
-function Hero({ onReserve }) {
+function Hero({ onReserve, children }) {
   const [s, setS] = useState({ now: 0, was: -1, dir: 1 });
   const [paused, setPaused] = useState(calm());
   const go = useCallback((n, dir) => setS(p => { const now = (n + HERO_SLIDES.length) % HERO_SLIDES.length; return now === p.now ? p : { now, was: p.now, dir: dir || (now > p.now ? 1 : -1) }; }), []);
@@ -156,6 +158,7 @@ function Hero({ onReserve }) {
         </div>
       </div>
 
+      {children}
       <div className="hero-controls">
         <span className="hero-note" key={"n" + s.now}>{slide.note}</span>
         <div className="hero-buttons">
@@ -253,6 +256,7 @@ function App() {
   const [memberOpen, setMemberOpen] = useState(false);
   const [viewer, setViewer] = useState(null); // { items, start, action }
   const [audio, setAudio] = useState(false);
+  const [audioError, setAudioError] = useState(false);
   const audioRefs = useRef({});
 
   // ── Booking state, shared by the strip and the form ───────────
@@ -353,28 +357,51 @@ function App() {
     return () => { window.removeEventListener("load", again); gsap.ticker.remove(tick); ctx.revert(); lenis.destroy(); lenis = null; };
   }, []);
 
-  // Audio toggle
-  const toggleAudio = useCallback(() => {
-    if (!audio) {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AC(); audioRefs.current.ctx = ctx;
-        const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < data.length; i++) { const w = Math.random() * 2 - 1; b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898; data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.036; b6 = w * 0.115926; }
-        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-        const flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 400;
-        const gain = ctx.createGain(); gain.gain.setValueAtTime(0.01, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 1.5);
-        audioRefs.current.src = src; audioRefs.current.gain = gain;
-        src.connect(flt); flt.connect(gain); gain.connect(ctx.destination); src.start();
-        setAudio(true);
-      } catch (e) { console.warn(e); }
-    } else {
-      const { ctx, src, gain } = audioRefs.current;
-      if (gain && ctx) { gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8); setTimeout(() => { try { src.stop(); ctx.close(); } catch (e) { }; setAudio(false); }, 800); }
+  // Background sound. It loads on the first press and pauses while the tab is hidden.
+  const toggleAudio = async () => {
+    const a = audioRefs.current, on = !a.on;
+    a.on = on; setAudio(on); setAudioError(false);
+    clearTimeout(a.timer);
+    try {
+      if (!a.ctx) {
+        a.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        a.gain = a.ctx.createGain(); a.gain.gain.value = 0;
+        a.gain.connect(a.ctx.destination);
+      }
+      if (!on) {
+        a.gain.gain.setTargetAtTime(0, a.ctx.currentTime, 0.3);
+        a.timer = setTimeout(() => a.ctx.suspend(), 1800);
+        return;
+      }
+      a.ctx.resume();
+      if (!a.loading) a.loading = fetch(SOUND.file)
+        .then(r => { if (!r.ok) throw new Error(`Sound file: ${r.status}`); return r.arrayBuffer(); })
+        .then(data => new Promise((ok, fail) => a.ctx.decodeAudioData(data, ok, fail)))
+        .then(buffer => {
+          const src = a.ctx.createBufferSource();
+          src.buffer = buffer; src.loop = true;
+          src.loopStart = SOUND.start; src.loopEnd = SOUND.start + SOUND.length;
+          src.connect(a.gain); src.start(0, SOUND.start);
+        });
+      await a.loading;
+      if (a.on) a.gain.gain.setTargetAtTime(SOUND.volume, a.ctx.currentTime, 0.9);
+    } catch (e) {
+      console.warn(e);
+      a.loading = null; a.on = false; setAudio(false); setAudioError(true);
     }
-  }, [audio]);
+  };
+  useEffect(() => {
+    const onHide = () => { const a = audioRefs.current; if (a.on && a.ctx) document.hidden ? a.ctx.suspend() : a.ctx.resume(); };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+
+  const soundButton = (place, hidden) => (
+    <button className={`sound-btn ${place}${audio ? " on" : ""}${hidden ? " away" : ""}`} onClick={toggleAudio} aria-pressed={audio} aria-label="Mountain sound">
+      <span className="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span className="sound-text">{audioError ? "Sound could not load" : audio ? "Sound on" : "Play mountain sound"}</span>
+    </button>
+  );
 
   // Reserve form: checks the details, then opens WhatsApp with the request written out
   const handleReserve = e => {
@@ -405,6 +432,9 @@ function App() {
         <img src="assets/site/facade.webp" alt="" />
       </div>
 
+      {/* Small sound button that stays in reach once the page is scrolled */}
+      {soundButton("float", !scrolled)}
+
       {/* ── ANNOUNCEMENT BAR ─────────────────────────────────────────── */}
       <div className="announcement-bar">
         Book direct with the house. Tell us your dates and we confirm on WhatsApp.{" "}
@@ -423,7 +453,7 @@ function App() {
           <a href="#contact">Contact</a>
           <span>|</span>
           <button onClick={toggleAudio} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.65)", cursor: "pointer", fontSize: "12px", fontFamily: "inherit" }}>
-            {audio ? "🔊 Mountain Wind" : "🔇 Sound Off"}
+            {audio ? "🔊 Sound On" : "🔇 Sound Off"}
           </button>
         </div>
       </div>
@@ -459,7 +489,7 @@ function App() {
       </nav>
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <Hero onReserve={openReserve} />
+      <Hero onReserve={openReserve}>{soundButton("in-hero", scrolled)}</Hero>
 
       {/* ── BOOKING STRIP ────────────────────────────────────────────── */}
       <div className="booking-strip">

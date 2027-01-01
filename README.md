@@ -26,5 +26,6 @@ The site does not check live availability, take payments or have guest accounts.
 | --- | --- |
 | `app.jsx` | The page, its text and its behaviour |
 | `app.js` | Built from `app.jsx`. Do not edit it by hand |
+| `tools/make_sound.py` | Makes the background sound, `assets/site/hill-ambience.mp3` |
 | `styles.css` | Look, layout and slide animations |
 | `assets/site/`, `assets/fonts/`, `assets/vendor/` | Images, fonts and libraries the site uses |

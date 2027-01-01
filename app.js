@@ -2,6 +2,7 @@ const { useState, useEffect, useRef, useCallback } = React;
 const WHATSAPP = "917500875006";
 const EMAIL = "namaste@thehillserenity.com";
 const MAP = "https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9";
+const SOUND = { file: "assets/site/hill-ambience.mp3", start: 0.25, length: 64, volume: 0.55 };
 const PER_ROOM = 3;
 const MAX_ROOMS = 4;
 const MAX_GUESTS = PER_ROOM * MAX_ROOMS;
@@ -176,7 +177,7 @@ const swipe = (fn) => {
     }
   };
 };
-function Hero({ onReserve }) {
+function Hero({ onReserve, children }) {
   const [s, setS] = useState({ now: 0, was: -1, dir: 1 });
   const [paused, setPaused] = useState(calm());
   const go = useCallback((n, dir) => setS((p) => {
@@ -185,7 +186,7 @@ function Hero({ onReserve }) {
   }), []);
   const step = (d) => setS((p) => ({ now: (p.now + d + HERO_SLIDES.length) % HERO_SLIDES.length, was: p.now, dir: d }));
   const slide = HERO_SLIDES[s.now];
-  return /* @__PURE__ */ React.createElement("section", { className: `hero${paused ? " is-paused" : ""}`, "aria-roledescription": "carousel", "aria-label": "The Hill Serenity", ...swipe(step) }, /* @__PURE__ */ React.createElement("div", { className: "hero-slides" }, HERO_SLIDES.map((h, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: `hero-slide${i === s.now ? " now" : ""}${i === s.was ? " was" : ""}${s.was >= 0 ? s.dir > 0 ? " fwd" : " back" : ""}`, "aria-hidden": i !== s.now }, /* @__PURE__ */ React.createElement("img", { src: h.img, alt: h.note, style: { objectPosition: h.pos } })))), /* @__PURE__ */ React.createElement("div", { className: "hero-gradient" }), /* @__PURE__ */ React.createElement("div", { className: "hero-content" }, /* @__PURE__ */ React.createElement("div", { className: "hero-eyebrow hero-anim" }, "Boutique Alpine Sanctuary · Chafi, Nainital"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title hero-anim", key: s.now }, /* @__PURE__ */ React.createElement("span", { className: "mask" }, /* @__PURE__ */ React.createElement("span", null, slide.line1)), /* @__PURE__ */ React.createElement("strong", { className: "mask" }, /* @__PURE__ */ React.createElement("span", null, slide.line2))), /* @__PURE__ */ React.createElement("div", { className: "hero-cta-row hero-anim" }, /* @__PURE__ */ React.createElement("button", { className: "btn-primary", onClick: () => onReserve() }, "Reserve a Stay"), /* @__PURE__ */ React.createElement("a", { href: "#homestay", className: "btn-ghost" }, "Explore Homestay")), /* @__PURE__ */ React.createElement("div", { className: "hero-stats hero-anim" }, /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Elevation ", /* @__PURE__ */ React.createElement("span", null, "5,400 ft")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Bhimtal Lake ", /* @__PURE__ */ React.createElement("span", null, "6.5 km")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Architecture ", /* @__PURE__ */ React.createElement("span", null, "White Walls · Crimson Roof")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Rooms ", /* @__PURE__ */ React.createElement("span", null, "Up to 3 Guests Each")))), /* @__PURE__ */ React.createElement("div", { className: "hero-controls" }, /* @__PURE__ */ React.createElement("span", { className: "hero-note", key: "n" + s.now }, slide.note), /* @__PURE__ */ React.createElement("div", { className: "hero-buttons" }, /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": "Previous slide", onClick: () => step(-1) }, "‹"), /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": paused ? "Play slides" : "Pause slides", onClick: () => setPaused(!paused) }, paused ? "▶" : "❚❚"), /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": "Next slide", onClick: () => step(1) }, "›")), /* @__PURE__ */ React.createElement("div", { className: "hero-dots" }, HERO_SLIDES.map((h, i) => /* @__PURE__ */ React.createElement("button", { key: i, className: i === s.now ? "on" : "", "aria-label": `Show slide ${i + 1}: ${h.note}`, "aria-current": i === s.now, onClick: () => go(i) }, /* @__PURE__ */ React.createElement("i", { key: i === s.now ? "on" + s.now + paused : "off", onAnimationEnd: () => i === s.now && !paused && step(1) }))))));
+  return /* @__PURE__ */ React.createElement("section", { className: `hero${paused ? " is-paused" : ""}`, "aria-roledescription": "carousel", "aria-label": "The Hill Serenity", ...swipe(step) }, /* @__PURE__ */ React.createElement("div", { className: "hero-slides" }, HERO_SLIDES.map((h, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: `hero-slide${i === s.now ? " now" : ""}${i === s.was ? " was" : ""}${s.was >= 0 ? s.dir > 0 ? " fwd" : " back" : ""}`, "aria-hidden": i !== s.now }, /* @__PURE__ */ React.createElement("img", { src: h.img, alt: h.note, style: { objectPosition: h.pos } })))), /* @__PURE__ */ React.createElement("div", { className: "hero-gradient" }), /* @__PURE__ */ React.createElement("div", { className: "hero-content" }, /* @__PURE__ */ React.createElement("div", { className: "hero-eyebrow hero-anim" }, "Boutique Alpine Sanctuary · Chafi, Nainital"), /* @__PURE__ */ React.createElement("h1", { className: "hero-title hero-anim", key: s.now }, /* @__PURE__ */ React.createElement("span", { className: "mask" }, /* @__PURE__ */ React.createElement("span", null, slide.line1)), /* @__PURE__ */ React.createElement("strong", { className: "mask" }, /* @__PURE__ */ React.createElement("span", null, slide.line2))), /* @__PURE__ */ React.createElement("div", { className: "hero-cta-row hero-anim" }, /* @__PURE__ */ React.createElement("button", { className: "btn-primary", onClick: () => onReserve() }, "Reserve a Stay"), /* @__PURE__ */ React.createElement("a", { href: "#homestay", className: "btn-ghost" }, "Explore Homestay")), /* @__PURE__ */ React.createElement("div", { className: "hero-stats hero-anim" }, /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Elevation ", /* @__PURE__ */ React.createElement("span", null, "5,400 ft")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Bhimtal Lake ", /* @__PURE__ */ React.createElement("span", null, "6.5 km")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Architecture ", /* @__PURE__ */ React.createElement("span", null, "White Walls · Crimson Roof")), /* @__PURE__ */ React.createElement("div", { className: "hero-stat-item" }, "Rooms ", /* @__PURE__ */ React.createElement("span", null, "Up to 3 Guests Each")))), children, /* @__PURE__ */ React.createElement("div", { className: "hero-controls" }, /* @__PURE__ */ React.createElement("span", { className: "hero-note", key: "n" + s.now }, slide.note), /* @__PURE__ */ React.createElement("div", { className: "hero-buttons" }, /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": "Previous slide", onClick: () => step(-1) }, "‹"), /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": paused ? "Play slides" : "Pause slides", onClick: () => setPaused(!paused) }, paused ? "▶" : "❚❚"), /* @__PURE__ */ React.createElement("button", { className: "round-btn", "aria-label": "Next slide", onClick: () => step(1) }, "›")), /* @__PURE__ */ React.createElement("div", { className: "hero-dots" }, HERO_SLIDES.map((h, i) => /* @__PURE__ */ React.createElement("button", { key: i, className: i === s.now ? "on" : "", "aria-label": `Show slide ${i + 1}: ${h.note}`, "aria-current": i === s.now, onClick: () => go(i) }, /* @__PURE__ */ React.createElement("i", { key: i === s.now ? "on" + s.now + paused : "off", onAnimationEnd: () => i === s.now && !paused && step(1) }))))));
 }
 function Modal({ onClose, label, width, children }) {
   const box = useRef(null);
@@ -246,6 +247,7 @@ function App() {
   const [memberOpen, setMemberOpen] = useState(false);
   const [viewer, setViewer] = useState(null);
   const [audio, setAudio] = useState(false);
+  const [audioError, setAudioError] = useState(false);
   const audioRefs = useRef({});
   const [bookingCheckin, setBookingCheckin] = useState(getTodayISO());
   const [bookingCheckout, setBookingCheckout] = useState(addDays(getTodayISO(), 1));
@@ -377,61 +379,56 @@ function App() {
       lenis = null;
     };
   }, []);
-  const toggleAudio = useCallback(() => {
-    if (!audio) {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AC();
-        audioRefs.current.ctx = ctx;
-        const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < data.length; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + w * 0.0555179;
-          b1 = 0.99332 * b1 + w * 0.0750759;
-          b2 = 0.969 * b2 + w * 0.153852;
-          b3 = 0.8665 * b3 + w * 0.3104856;
-          b4 = 0.55 * b4 + w * 0.5329522;
-          b5 = -0.7616 * b5 - w * 0.016898;
-          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.036;
-          b6 = w * 0.115926;
-        }
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
+  const toggleAudio = async () => {
+    const a = audioRefs.current, on = !a.on;
+    a.on = on;
+    setAudio(on);
+    setAudioError(false);
+    clearTimeout(a.timer);
+    try {
+      if (!a.ctx) {
+        a.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        a.gain = a.ctx.createGain();
+        a.gain.gain.value = 0;
+        a.gain.connect(a.ctx.destination);
+      }
+      if (!on) {
+        a.gain.gain.setTargetAtTime(0, a.ctx.currentTime, 0.3);
+        a.timer = setTimeout(() => a.ctx.suspend(), 1800);
+        return;
+      }
+      a.ctx.resume();
+      if (!a.loading) a.loading = fetch(SOUND.file).then((r) => {
+        if (!r.ok) throw new Error(`Sound file: ${r.status}`);
+        return r.arrayBuffer();
+      }).then((data) => new Promise((ok, fail) => a.ctx.decodeAudioData(data, ok, fail))).then((buffer) => {
+        const src = a.ctx.createBufferSource();
+        src.buffer = buffer;
         src.loop = true;
-        const flt = ctx.createBiquadFilter();
-        flt.type = "lowpass";
-        flt.frequency.value = 400;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.01, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.3, ctx.currentTime + 1.5);
-        audioRefs.current.src = src;
-        audioRefs.current.gain = gain;
-        src.connect(flt);
-        flt.connect(gain);
-        gain.connect(ctx.destination);
-        src.start();
-        setAudio(true);
-      } catch (e) {
-        console.warn(e);
-      }
-    } else {
-      const { ctx, src, gain } = audioRefs.current;
-      if (gain && ctx) {
-        gain.gain.exponentialRampToValueAtTime(1e-3, ctx.currentTime + 0.8);
-        setTimeout(() => {
-          try {
-            src.stop();
-            ctx.close();
-          } catch (e) {
-          }
-          ;
-          setAudio(false);
-        }, 800);
-      }
+        src.loopStart = SOUND.start;
+        src.loopEnd = SOUND.start + SOUND.length;
+        src.connect(a.gain);
+        src.start(0, SOUND.start);
+      });
+      await a.loading;
+      if (a.on) a.gain.gain.setTargetAtTime(SOUND.volume, a.ctx.currentTime, 0.9);
+    } catch (e) {
+      console.warn(e);
+      a.loading = null;
+      a.on = false;
+      setAudio(false);
+      setAudioError(true);
     }
-  }, [audio]);
+  };
+  useEffect(() => {
+    const onHide = () => {
+      const a = audioRefs.current;
+      if (a.on && a.ctx) document.hidden ? a.ctx.suspend() : a.ctx.resume();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+  const soundButton = (place, hidden) => /* @__PURE__ */ React.createElement("button", { className: `sound-btn ${place}${audio ? " on" : ""}${hidden ? " away" : ""}`, onClick: toggleAudio, "aria-pressed": audio, "aria-label": "Mountain sound" }, /* @__PURE__ */ React.createElement("span", { className: "sound-bars", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null)), /* @__PURE__ */ React.createElement("span", { className: "sound-text" }, audioError ? "Sound could not load" : audio ? "Sound on" : "Play mountain sound"));
   const handleReserve = (e) => {
     e.preventDefault();
     const f = e.target, name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
@@ -459,10 +456,10 @@ Please confirm availability and the rate.`);
     window.open(waLink(`Hello, this is ${e.target.name.value.trim()}. Please add me to The Hill Serenity guest list, so I hear about new rooms and offers.`), "_blank", "noopener");
     setMemberOpen(false);
   };
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "scroll-bar" }), /* @__PURE__ */ React.createElement("div", { className: "ambient-bg" }, /* @__PURE__ */ React.createElement("img", { src: "assets/site/facade.webp", alt: "" })), /* @__PURE__ */ React.createElement("div", { className: "announcement-bar" }, "Book direct with the house. Tell us your dates and we confirm on WhatsApp.", " ", /* @__PURE__ */ React.createElement("button", { onClick: () => openReserve() }, "Reserve Now →")), /* @__PURE__ */ React.createElement("div", { className: "utility-bar" }, /* @__PURE__ */ React.createElement("div", { className: "utility-links" }, /* @__PURE__ */ React.createElement("a", { href: MAP, target: "_blank", rel: "noopener noreferrer" }, "📍 Chafi, South Gola Range, Nainital · 29.3735°N 79.5804°E"), /* @__PURE__ */ React.createElement("a", { className: "utility-mail", href: "mailto:" + EMAIL }, "✉ ", EMAIL)), /* @__PURE__ */ React.createElement("div", { className: "utility-links" }, /* @__PURE__ */ React.createElement("a", { href: "https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9", target: "_blank", rel: "noopener noreferrer" }, "Directions"), /* @__PURE__ */ React.createElement("span", null, "|"), /* @__PURE__ */ React.createElement("a", { href: "#contact" }, "Contact"), /* @__PURE__ */ React.createElement("span", null, "|"), /* @__PURE__ */ React.createElement("button", { onClick: toggleAudio, style: { background: "none", border: "none", color: "rgba(255,255,255,0.65)", cursor: "pointer", fontSize: "12px", fontFamily: "inherit" } }, audio ? "🔊 Mountain Wind" : "🔇 Sound Off"))), /* @__PURE__ */ React.createElement("nav", { className: `ths-nav${scrolled ? " scrolled" : ""}` }, /* @__PURE__ */ React.createElement("div", { className: "nav-inner" }, /* @__PURE__ */ React.createElement("button", { className: "nav-burger", "aria-label": menuOpen ? "Close menu" : "Open menu", "aria-expanded": menuOpen, onClick: () => setMenuOpen(!menuOpen) }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null)), /* @__PURE__ */ React.createElement("div", { className: "nav-left" }, /* @__PURE__ */ React.createElement("a", { href: "#homestay", className: "nav-link" + (section === "homestay" ? " on" : "") }, "The Homestay"), /* @__PURE__ */ React.createElement("a", { href: "#nearby", className: "nav-link" + (section === "nearby" ? " on" : "") }, "Nearby Places"), /* @__PURE__ */ React.createElement("a", { href: "#our-story", className: "nav-link" + (section === "our-story" ? " on" : "") }, "Our Story")), /* @__PURE__ */ React.createElement("a", { href: "#", className: "nav-logo" }, /* @__PURE__ */ React.createElement("div", { className: "nav-logo-name" }, "The Hill Serenity"), /* @__PURE__ */ React.createElement("div", { className: "nav-logo-sub" }, "Homestay & Sanctuary · Chafi")), /* @__PURE__ */ React.createElement("div", { className: "nav-right" }, /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "nav-link" + (section === "contact" ? " on" : "") }, "Contact"), /* @__PURE__ */ React.createElement("button", { className: "btn-join", onClick: () => setMemberOpen(true) }, "Join Us"), /* @__PURE__ */ React.createElement("button", { className: "btn-reserve", onClick: () => openReserve() }, "Reserve a Stay"))), /* @__PURE__ */ React.createElement("div", { className: `nav-menu${menuOpen ? " open" : ""}` }, /* @__PURE__ */ React.createElement("a", { href: "#homestay" }, "The Homestay"), /* @__PURE__ */ React.createElement("a", { href: "#nearby" }, "Nearby Places"), /* @__PURE__ */ React.createElement("a", { href: "#our-story" }, "Our Story"), /* @__PURE__ */ React.createElement("a", { href: "#contact" }, "Contact"), /* @__PURE__ */ React.createElement("button", { onClick: () => {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "scroll-bar" }), /* @__PURE__ */ React.createElement("div", { className: "ambient-bg" }, /* @__PURE__ */ React.createElement("img", { src: "assets/site/facade.webp", alt: "" })), soundButton("float", !scrolled), /* @__PURE__ */ React.createElement("div", { className: "announcement-bar" }, "Book direct with the house. Tell us your dates and we confirm on WhatsApp.", " ", /* @__PURE__ */ React.createElement("button", { onClick: () => openReserve() }, "Reserve Now →")), /* @__PURE__ */ React.createElement("div", { className: "utility-bar" }, /* @__PURE__ */ React.createElement("div", { className: "utility-links" }, /* @__PURE__ */ React.createElement("a", { href: MAP, target: "_blank", rel: "noopener noreferrer" }, "📍 Chafi, South Gola Range, Nainital · 29.3735°N 79.5804°E"), /* @__PURE__ */ React.createElement("a", { className: "utility-mail", href: "mailto:" + EMAIL }, "✉ ", EMAIL)), /* @__PURE__ */ React.createElement("div", { className: "utility-links" }, /* @__PURE__ */ React.createElement("a", { href: "https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9", target: "_blank", rel: "noopener noreferrer" }, "Directions"), /* @__PURE__ */ React.createElement("span", null, "|"), /* @__PURE__ */ React.createElement("a", { href: "#contact" }, "Contact"), /* @__PURE__ */ React.createElement("span", null, "|"), /* @__PURE__ */ React.createElement("button", { onClick: toggleAudio, style: { background: "none", border: "none", color: "rgba(255,255,255,0.65)", cursor: "pointer", fontSize: "12px", fontFamily: "inherit" } }, audio ? "🔊 Sound On" : "🔇 Sound Off"))), /* @__PURE__ */ React.createElement("nav", { className: `ths-nav${scrolled ? " scrolled" : ""}` }, /* @__PURE__ */ React.createElement("div", { className: "nav-inner" }, /* @__PURE__ */ React.createElement("button", { className: "nav-burger", "aria-label": menuOpen ? "Close menu" : "Open menu", "aria-expanded": menuOpen, onClick: () => setMenuOpen(!menuOpen) }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null)), /* @__PURE__ */ React.createElement("div", { className: "nav-left" }, /* @__PURE__ */ React.createElement("a", { href: "#homestay", className: "nav-link" + (section === "homestay" ? " on" : "") }, "The Homestay"), /* @__PURE__ */ React.createElement("a", { href: "#nearby", className: "nav-link" + (section === "nearby" ? " on" : "") }, "Nearby Places"), /* @__PURE__ */ React.createElement("a", { href: "#our-story", className: "nav-link" + (section === "our-story" ? " on" : "") }, "Our Story")), /* @__PURE__ */ React.createElement("a", { href: "#", className: "nav-logo" }, /* @__PURE__ */ React.createElement("div", { className: "nav-logo-name" }, "The Hill Serenity"), /* @__PURE__ */ React.createElement("div", { className: "nav-logo-sub" }, "Homestay & Sanctuary · Chafi")), /* @__PURE__ */ React.createElement("div", { className: "nav-right" }, /* @__PURE__ */ React.createElement("a", { href: "#contact", className: "nav-link" + (section === "contact" ? " on" : "") }, "Contact"), /* @__PURE__ */ React.createElement("button", { className: "btn-join", onClick: () => setMemberOpen(true) }, "Join Us"), /* @__PURE__ */ React.createElement("button", { className: "btn-reserve", onClick: () => openReserve() }, "Reserve a Stay"))), /* @__PURE__ */ React.createElement("div", { className: `nav-menu${menuOpen ? " open" : ""}` }, /* @__PURE__ */ React.createElement("a", { href: "#homestay" }, "The Homestay"), /* @__PURE__ */ React.createElement("a", { href: "#nearby" }, "Nearby Places"), /* @__PURE__ */ React.createElement("a", { href: "#our-story" }, "Our Story"), /* @__PURE__ */ React.createElement("a", { href: "#contact" }, "Contact"), /* @__PURE__ */ React.createElement("button", { onClick: () => {
     setMenuOpen(false);
     setMemberOpen(true);
-  } }, "Join Us"))), /* @__PURE__ */ React.createElement(Hero, { onReserve: openReserve }), /* @__PURE__ */ React.createElement("div", { className: "booking-strip" }, /* @__PURE__ */ React.createElement("div", { className: "booking-strip-inner" }, /* @__PURE__ */ React.createElement("div", { className: "booking-field" }, /* @__PURE__ */ React.createElement("label", { className: "booking-label", htmlFor: "booking-dest" }, "Your Stay"), /* @__PURE__ */ React.createElement(
+  } }, "Join Us"))), /* @__PURE__ */ React.createElement(Hero, { onReserve: openReserve }, soundButton("in-hero", scrolled)), /* @__PURE__ */ React.createElement("div", { className: "booking-strip" }, /* @__PURE__ */ React.createElement("div", { className: "booking-strip-inner" }, /* @__PURE__ */ React.createElement("div", { className: "booking-field" }, /* @__PURE__ */ React.createElement("label", { className: "booking-label", htmlFor: "booking-dest" }, "Your Stay"), /* @__PURE__ */ React.createElement(
     "select",
     {
       id: "booking-dest",

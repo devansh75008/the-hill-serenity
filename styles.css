@@ -1782,6 +1782,23 @@ button.footer-link { line-height: 1.65; }
   .viewer-text { padding: 1.5rem 1.25rem 0; }
   .viewer-actions { padding: 1.25rem 1.25rem 1.75rem; }
 }
+/* Sound button */
+/* One sits on the hero photo; a round one takes over when the page is scrolled */
+.sound-btn.in-hero { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 5; }
+.sound-btn.float { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 300; }
+.sound-btn.away { opacity: 0; visibility: hidden; }
+.sound-btn { display: flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid rgba(201,168,76,.55); border-radius: 22px; background: rgba(28,43,58,.94); color: #fff; font-family: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer; box-shadow: 0 8px 24px rgba(17,24,32,.28); transition: background .3s, border-color .3s, opacity .3s, visibility .3s; }
+.sound-btn:hover, .sound-btn.on { border-color: var(--gold2); background: var(--navy); }
+.sound-btn:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+.sound-bars { display: flex; align-items: center; justify-content: center; gap: 2px; width: 14px; height: 16px; }
+.sound-bars i { width: 2px; height: 100%; border-radius: 1px; background: var(--gold2); transform: scaleY(.25); transition: transform .4s; }
+.sound-btn.on .sound-bars i { animation: sound-bar 1.5s ease-in-out infinite alternate; }
+.sound-btn.on .sound-bars i:nth-child(2) { animation-delay: -.9s; }
+.sound-btn.on .sound-bars i:nth-child(3) { animation-delay: -.4s; }
+.sound-btn.on .sound-bars i:nth-child(4) { animation-delay: -1.3s; }
+@keyframes sound-bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.sound-text { max-width: 180px; margin-left: 10px; overflow: hidden; white-space: nowrap; transition: max-width .45s ease, margin .45s ease, opacity .3s; }
+.sound-btn.float:not(:hover):not(:focus-visible) .sound-text { max-width: 0; margin-left: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
