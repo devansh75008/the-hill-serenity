@@ -1,166 +1,31 @@
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Hill Serenity | Stay in Chafi, near Bhimtal and Nainital</title>
-<meta name="claude:search" content="Hotel website for The Hill Serenity, a guest house in Chafi near Bhimtal and Nainital. Visitors pick dates and guests, compare trip plans, browse nearby lakes and temples, and send a booking request on WhatsApp. Navy, ivory and gold, with a large photo of the house and a booking bar.">
-<meta name="description" content="Book a quiet stay in Chafi, 6.5 km from Bhimtal lake. Balcony views of the pine hills, with Sattal, Nainital and Kainchi Dham within reach. Book direct on WhatsApp.">
-<meta name="theme-color" content="#1c2b3a">
-<link rel="canonical" href="https://devansh75008.github.io/the-hill-serenity/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="The Hill Serenity, near Bhimtal">
-<meta property="og:description" content="A quiet stay in the Nainital hills. Book direct on WhatsApp.">
-<meta property="og:image" content="https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg">
-<link rel="icon" href="assets/site/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"The Hill Serenity","url":"https://devansh75008.github.io/the-hill-serenity/","image":"https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg","hasMap":"https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9","geo":{"@type":"GeoCoordinates","latitude":29.3735,"longitude":79.5804},"address":{"@type":"PostalAddress","streetAddress":"South Gola Range, Village Chafi, near Kalsa River Bridge","addressLocality":"Nainital","addressRegion":"Uttarakhand","postalCode":"263136","addressCountry":"IN"}}
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hill Serenity | Homestay in Chafi, near Bhimtal and Nainital</title>
+  <meta name="claude:search" content="Hotel website for The Hill Serenity, a homestay in Chafi near Bhimtal and Nainital. Visitors watch a full-screen slideshow, pick dates and guests, open slides of rooms and nearby places, and send a reservation request on WhatsApp. Navy, ivory and gold, in a classic luxury hotel style." />
+  <meta name="description" content="The Hill Serenity is a homestay in Chafi, Nainital district, 6.5 km from Bhimtal lake. Balcony rooms, pine hills, and easy trips to Sattal, Nainital and Kainchi Dham. Book direct on WhatsApp." />
+  <meta name="theme-color" content="#1C2B3A" />
+  <link rel="canonical" href="https://devansh75008.github.io/the-hill-serenity/" />
+  <meta property="og:title" content="The Hill Serenity, Chafi" />
+  <meta property="og:description" content="A homestay in the Nainital hills. Book direct on WhatsApp." />
+  <meta property="og:image" content="https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg" />
+  <link rel="icon" href="assets/site/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/site/facade.webp" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LodgingBusiness","name":"The Hill Serenity","url":"https://devansh75008.github.io/the-hill-serenity/","image":"https://devansh75008.github.io/the-hill-serenity/assets/site/share.jpg","hasMap":"https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9","geo":{"@type":"GeoCoordinates","latitude":29.3735,"longitude":79.5804},"address":{"@type":"PostalAddress","streetAddress":"South Gola Range, Village Chafi, near Kalsa River Bridge","addressLocality":"Nainital","addressRegion":"Uttarakhand","postalCode":"263136","addressCountry":"IN"}}
+  </script>
 </head>
 <body>
-<a class="skip" href="#stay">Skip to content</a>
-<header>
-  <nav aria-label="Main">
-    <a href="#stay">The stay</a><a href="#kainchi">Kainchi Dham</a><a href="#nearby">Nearby</a>
-  </nav>
-  <a class="logo" href="#top">The Hill Serenity</a>
-  <div class="right"><a class="link" href="#there">Getting here</a><button class="btn" data-book>Book your stay</button></div>
-</header>
-
-<main id="top">
-<section class="hero">
-  <img src="assets/site/house.webp" width="1774" height="887" fetchpriority="high" alt="The Hill Serenity at dusk, a white three-storey house with curved balconies and pine hills behind">
-  <div class="wrap">
-    <h1>Your quiet base in the Nainital hills</h1>
-    <p>Stay in Chafi, 6.5 km from Bhimtal lake. Sattal, Nainital and Kainchi Dham are all within a day trip, and the evenings are your own.</p>
-  </div>
-</section>
-
-<div class="wrap dock">
-  <form class="bar" id="bar">
-    <button type="button" class="field" id="dateBtn" aria-expanded="false" aria-controls="cal"><span>Check-in</span><b id="inText"></b></button>
-    <button type="button" class="field" id="dateBtn2" aria-expanded="false" aria-controls="cal"><span>Check-out</span><b id="outText"></b></button>
-    <button type="button" class="field" id="guestBtn" aria-expanded="false" aria-controls="guests"><span>Guests</span><b id="guestText"></b></button>
-    <button type="submit" class="btn">Request these dates</button>
-    <div class="pop" id="cal" hidden></div>
-    <div class="pop" id="guests" hidden></div>
-  </form>
-  <p class="under" id="under"></p>
-</div>
-
-<section class="wrap why">
-  <div><b>6.5 km</b><p>to Bhimtal lake, with three more lakes inside 21 km</p></div>
-  <div><b>Balconies</b><p>on the top floor, behind full-height sliding glass</p></div>
-  <div><b>Book direct</b><p>You talk to the house itself, with no booking site in between</p></div>
-  <div><b>3 at most</b><p>in any room, so nobody is squeezed in</p></div>
-</section>
-
-<section id="stay" class="stay">
-  <div class="wrap">
-    <div class="head"><h2>The house</h2><p>Three storeys of white walls and wide glass, in a village beside the Kalsa river. Pine slopes rise on both sides and the evenings are quiet.</p></div>
-    <div class="mosaic">
-      <figure><img src="assets/site/balcony.webp" width="650" height="440" loading="lazy" alt="Curved top-floor balconies under a timber-lined roof"><figcaption>Top-floor balconies</figcaption></figure>
-      <figure><img src="assets/site/valley.webp" width="560" height="490" loading="lazy" alt="Pine hills at sunset beside the house"><figcaption>Pine hills at sunset</figcaption></figure>
-      <figure><img src="assets/site/entrance.webp" width="700" height="281" loading="lazy" alt="Steps and glass doors at the entrance"><figcaption>The entrance</figcaption></figure>
-      <figure><img src="assets/site/terrace.webp" width="490" height="230" loading="lazy" alt="Long first-floor terrace with a patterned metal railing"><figcaption>First-floor terrace</figcaption></figure>
-    </div>
-    <ul id="amenities" class="amenities"></ul>
-    <div id="rooms" class="rooms"></div>
-  </div>
-</section>
-
-<section id="kainchi" class="kainchi">
-  <div class="wrap">
-    <img src="assets/site/kainchi.webp" width="1000" height="749" loading="lazy" alt="Kainchi Dham ashram below a forested hillside">
-    <div>
-      <h2>See Kainchi Dham before the crowd does</h2>
-      <p class="lead">The ashram had 24.34 lakh visitors in the first six months of 2026, about three times its usual number for a full year.</p>
-      <ul class="ticks">
-        <li><b>Go at opening time.</b> The gates open at 6 am. Sleep nearby and you can be there early.</li>
-        <li><b>Skip long weekends.</b> More than 35,000 people came on some days in October.</li>
-        <li><b>Check before you go.</b> Officials have proposed a daily limit with online registration.</li>
-      </ul>
-      <button class="btn" data-book="visit Kainchi Dham">Plan a Kainchi Dham stay</button>
-      <p class="source">Figures: Nainital district administration, reported by <a href="https://www.businesstoday.in/latest/trends/photo/kainchi-dham-after-the-film-hanuman-ansh-24-34-lakh-visitors-in-six-months-three-times-a-normal-full-year-570763-2026-12-02" target="_blank" rel="noopener">Business Today</a>, December 2026.</p>
-    </div>
-  </div>
-</section>
-
-<section id="nearby" class="nearby">
-  <div class="wrap">
-    <div class="head"><h2>What is nearby</h2>
-      <div class="tabs" id="filter" role="group" aria-label="Filter places"><button data-f="all" aria-pressed="true">All</button><button data-f="lake" aria-pressed="false">Lakes</button><button data-f="temple" aria-pressed="false">Temples</button></div></div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Places near the house"></div>
-    <div class="arrows"><button id="prev" aria-label="Previous places">←</button><button id="next" aria-label="More places">→</button><p>Distances by road from Chafi village, and approximate.</p></div>
-  </div>
-</section>
-
-<section class="plan">
-  <div class="wrap">
-    <div>
-      <h2>How long are you coming for?</h2>
-      <div class="tabs" id="planTabs" role="group" aria-label="Length of stay"></div>
-      <ol id="planDays" aria-live="polite"></ol>
-      <button class="btn" id="planBtn"></button>
-    </div>
-    <div class="season">
-      <h3>When to come</h3>
-      <div class="months" id="months" role="group" aria-label="Choose a month"></div>
-      <p id="monthText" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<section id="there" class="there">
-  <div class="wrap">
-    <div>
-      <h2>Getting here</h2>
-      <dl>
-        <div><dt>By train</dt><dd>Kathgodam station, about 34 km</dd></div>
-        <div><dt>By air</dt><dd>Pantnagar airport, about 61 km</dd></div>
-        <div><dt>From Delhi</dt><dd>About 300 km by road, six to seven hours</dd></div>
-      </dl>
-      <address>South Gola Range, Village Chafi, near Kalsa River Bridge, Nainital, Uttarakhand 263136</address>
-      <a class="btn line" href="https://maps.app.goo.gl/3wiknEp5PKnJ9Vbb9" target="_blank" rel="noopener">Open in Google Maps</a>
-    </div>
-    <div><h2>Before you book</h2><div id="faq"></div></div>
-  </div>
-</section>
-
-<section class="last">
-  <img src="assets/site/house.webp" width="1774" height="887" loading="lazy" alt="">
-  <div class="wrap"><h2>Tell us your dates. We will take it from there.</h2><button class="btn" data-book>Book your stay</button></div>
-</section>
-</main>
-
-<footer><div class="wrap">
-  <p class="logo">The Hill Serenity</p>
-  <p>Chafi, Nainital district, Uttarakhand 263136</p>
-  <p><a id="wa" href="https://wa.me/917500875006" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:namaste@thehillserenity.com">namaste@thehillserenity.com</a></p>
-</div></footer>
-
-<div class="sticky"><div><b id="stickyDates"></b><span id="stickyGuests"></span></div><button class="btn" data-book>Book</button></div>
-
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <form id="req">
-    <button type="button" class="x" id="close" aria-label="Close">×</button>
-    <h2 id="dlgTitle">Request your stay</h2>
-    <div class="grid">
-      <label for="arrive">Check-in<input id="arrive" type="date"></label>
-      <label for="leave">Check-out<input id="leave" type="date"></label>
-      <label for="adults">Adults<input id="adults" type="number" min="1" max="12" inputmode="numeric"></label>
-      <label for="children">Children<input id="children" type="number" min="0" max="8" inputmode="numeric"></label>
-      <label for="name" class="full">Your name<input id="name" autocomplete="name"></label>
-      <label for="note" class="full">Anything we should know? (optional)<input id="note" placeholder="Arrival time, a room you like, a place to visit"></label>
-    </div>
-    <p class="sum" id="sum" aria-live="polite"></p>
-    <a class="btn wide" id="send" target="_blank" rel="noopener">Send request on WhatsApp</a>
-    <p class="small">No payment now. Your stay is booked once we confirm it on WhatsApp.</p>
-  </form>
-</dialog>
-<script src="content.js"></script>
-<script src="site.js"></script>
+  <div id="root"></div>
+  <noscript><p style="padding:40px">The Hill Serenity, Chafi, Nainital. To book, message us on <a href="https://wa.me/917500875006">WhatsApp</a>.</p></noscript>
+  <script src="assets/vendor/react.production.min.js"></script>
+  <script src="assets/vendor/react-dom.production.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+{
+  "name": "the-hill-serenity",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Website of The Hill Serenity, Chafi",
+  "scripts": { "build": "esbuild app.jsx --outfile=app.js --target=es2019 --charset=utf8" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

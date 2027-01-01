@@ -1,24 +1,30 @@
 # The Hill Serenity
 
-The website of The Hill Serenity, a guest house in Chafi, Nainital district, Uttarakhand.
+The website of The Hill Serenity, a homestay in Chafi, Nainital district, Uttarakhand.
 
 Live site: https://devansh75008.github.io/the-hill-serenity/
 
-## Changing the content
+## Changing the site
 
-Open `content.js`. It holds the rate, room types, amenities, guest questions, nearby places, trip plans and seasons.
-Anything set to `null`, or an empty list, is left off the site. Fill it in and it appears.
+The text, photos, distances and contact details are at the top of `app.jsx`. After editing it, rebuild `app.js`:
+
+```
+npm install
+npm run build
+```
+
+To see it locally, run `python3 -m http.server` and open http://localhost:8000.
+
+## How booking works
+
+The reservation form writes the guest's request and opens WhatsApp. The house confirms the room and rate there.
+The site does not check live availability, take payments or have guest accounts.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page and its fixed text |
-| `content.js` | Facts you are likely to change |
-| `site.js` | Calendar, booking request, filters and trip plans |
-| `styles.css` | Colours, type and layout |
-| `assets/site/`, `assets/fonts/` | Images and fonts the site uses |
-
-There is no build step and nothing loads from other websites. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
-
-Fonts: Libre Baskerville and Inter, SIL Open Font License.
+| `app.jsx` | The page, its text and its behaviour |
+| `app.js` | Built from `app.jsx`. Do not edit it by hand |
+| `styles.css` | Look, layout and slide animations |
+| `assets/site/`, `assets/fonts/`, `assets/vendor/` | Images, fonts and libraries the site uses |
