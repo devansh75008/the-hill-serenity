@@ -1792,7 +1792,7 @@ button.footer-link { line-height: 1.65; }
 .trip-road i { display: block; height: 100%; background: var(--gold); transform-origin: left; transition: transform .6s ease; }
 .trip:hover .trip-road i { animation: trip-drive .9s ease-out; }
 @keyframes trip-drive { from { transform: scaleX(0); } }
-.trip-time { min-width: 122px; text-align: right; font-family: var(--font-serif); font-size: 16px; line-height: 1.25; color: var(--gold3); white-space: nowrap; }
+.trip-time { min-width: 84px; text-align: right; font-family: var(--font-serif); font-size: 16px; line-height: 1.25; color: var(--gold3); white-space: nowrap; }
 .trip-time small { font-family: var(--font-sans); }
 .trip-note { margin-top: .9rem; font-family: var(--font-sans); font-size: 12px; line-height: 1.6; color: var(--text-light); }
 @media (min-width: 901px) { .story-grid { align-items: start; } .story-photo { position: sticky; top: 100px; } }
